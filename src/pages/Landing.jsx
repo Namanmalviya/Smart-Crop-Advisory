@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Leaf, Droplets, TrendingUp, Sun } from 'lucide-react';
 import { Footer } from '../layout/Footer';
 import { useTranslation } from '../hooks/useTranslation';
+import Video from './videoplayback.mp4'
 
 export const Landing = () => {
   const t = useTranslation();
@@ -11,11 +12,17 @@ export const Landing = () => {
     <div className="w-full min-h-screen flex flex-col relative overflow-x-hidden">
       {/* Background Image with Overlay */}
       <div className="fixed inset-0 w-full h-screen z-[-1]">
-        <img 
+        {/* <img 
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSox8qPH7r24VhAnHdy1n8DrQtoqVHuOggBg&s" 
           alt="Agriculture Background" 
           className="w-full h-full object-cover"
-        />
+        /> */}
+        <video 
+          src={Video} 
+          autoPlay
+          loop
+          muted 
+          className="w-full h-full object-cover"/>
         <div className="absolute inset-0 bg-black/50"></div>
       </div>
 
@@ -32,7 +39,7 @@ export const Landing = () => {
             <span>{t.empowering || "Empowering Next-Gen Farming"}</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white drop-shadow-md">
+          <h1 className="text-5xl md:text-7xl mt-60 font-bold tracking-tight mb-6 text-white drop-shadow-md">
             {t.intelligent || "The Intelligent"} <br className="hidden md:block" />
             <span className="text-primary drop-shadow-md">
               {t.cropAdvisorySys || "Crop Advisory System"}
@@ -44,7 +51,7 @@ export const Landing = () => {
           </p>
 
           <Link 
-            to="/dashboard" 
+            to="/login" 
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-green-600 hover:bg-green-700 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-green-600/50"
           >
             {t.getStartedFree || "Get Started"}
@@ -86,7 +93,7 @@ export const Landing = () => {
       </div>
       
       {/* Featured Images / Gallery */}
-      <div className="bg-white dark:bg-gray-900 pt-20 pb-16 z-10 relative px-6 w-full shadow-inner border-t border-gray-200 dark:border-gray-800">
+      <div className="bg-white dark:bg-gray-900 mt-60 pt-20 pb-16 z-10 relative px-6 w-full shadow-inner border-t border-gray-200 dark:border-gray-800">
          <div className="text-center mb-12 max-w-7xl mx-auto">
            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Empowering the Agricultural Community</h2>
            <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg pt-2">Transforming farming through technology, education, and modern practices.</p>

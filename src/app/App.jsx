@@ -18,6 +18,7 @@ import { Chatbot } from '../pages/Chatbot';
 import { Disease } from '../pages/Disease';
 import { Schemes } from '../pages/Schemes';
 import { A11yPanel } from '../components/A11yPanel';
+import Login from '../pages/login';
 
 const App = () => {
   return (
@@ -30,11 +31,16 @@ const App = () => {
           <Sidebar />
           
           <div className="flex-1 flex flex-col min-w-0 h-full relative z-10">
+            <Routes >
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            </Routes>
             <Navbar />
             
             <main className="flex-1 overflow-y-auto p-0 md:p-6 bg-secondary/20 relative w-full h-full">
+              
               <Routes>
-                <Route path="/" element={<Landing />} />
+                
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/recommend" element={<Recommend />} />
                 <Route path="/schemes" element={<Schemes />} />

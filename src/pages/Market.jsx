@@ -11,6 +11,20 @@ export const Market = () => {
     { header: 'Crop', accessorKey: 'crop' },
     { header: 'Price (₹/Qtl)', accessorKey: 'price' },
     { header: 'Location', accessorKey: 'location' },
+    {
+      header: 'Change',
+      accessorKey: 'change',
+      cell: ({ row }) => {
+        const change = row.original.change || '0.0%';
+        const isUp = change.startsWith('+');
+        const isDown = change.startsWith('-');
+        return (
+          <span className={`text-sm font-semibold ${isUp ? 'text-green-500' : isDown ? 'text-red-500' : 'text-gray-400'}`}>
+            {change}
+          </span>
+        );
+      }
+    },
     { 
       header: 'Trend', 
       accessorKey: 'trend',
@@ -84,6 +98,10 @@ export const Market = () => {
       <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm overflow-hidden mt-8">
         <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center">
           <h2 className="font-semibold text-gray-900 dark:text-white">Live Mandi Prices</h2>
+          <div className="flex items-center space-x-2">
+            <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">Auto-refresh every 5 min</span>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-gray-500 dark:text-gray-400">
