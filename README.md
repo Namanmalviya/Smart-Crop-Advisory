@@ -57,5 +57,5 @@ http://localhost:5173
 ---
 
 ## 👨‍💻 Developer
-
+Naman Malviya
 Mehak Jain
