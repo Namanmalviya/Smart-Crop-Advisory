@@ -5,13 +5,19 @@ import { useStore } from '../store/useStore';
 import { useTranslation } from '../hooks/useTranslation';
 import { useEffect, useState } from 'react';
 import { getDashboardData } from '../services/api';
+import { useNavigate } from 'react-router-dom';
 
 export const Dashboard = () => {
   const t = useTranslation();
+  const navigate = useNavigate();
   const user = useStore((s) => s.user);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+  if(!user) {alert(' Please login first.');
+    navigate('/login');}
+  },[user, navigate]);
   const fetchDashboard = async () => {
     setLoading(true);
     try {

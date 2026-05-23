@@ -32,6 +32,7 @@ export default function AuthPage() {
       const { data } = await fn(payload);
 
       localStorage.setItem('token', data.token);
+      localStorage.setItem('email', data.user.email)
       setUser(data.user);
       toast.success(isLogin ? `Welcome back, ${data.user.name}!` : `Account created! Welcome, ${data.user.name}!`);
       navigate('/dashboard');

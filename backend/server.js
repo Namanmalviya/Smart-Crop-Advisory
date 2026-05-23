@@ -6,10 +6,11 @@ import jwt from 'jsonwebtoken';
 import { fetchWeatherApi } from 'openmeteo';
 import { GoogleGenAI } from '@google/genai';
 import axios from 'axios';
-
+// import realschemes from './realschemes.js';
 import User from './models/User.js';
 import ChatHistory from './models/ChatHistory.js';
 import Recommendation from './models/Recommendation.js';
+import Scheme from './scheme.js';
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -124,9 +125,9 @@ app.get('/api/auth/me', authMiddleware, async (req, res) => {
 
 app.get('/api/weather', async (req, res) => {
   try {
-    const lat = parseFloat(req.query.lat) || 22.7196;
-    const lon = parseFloat(req.query.lon) || 75.8577;
-
+    const lat = parseFloat(req.query.lat) ;
+    const lon = parseFloat(req.query.lon) ;
+    console.log(lat,lon)
     const params = {
       latitude: lat,
       longitude: lon,
@@ -140,6 +141,8 @@ app.get('/api/weather', async (req, res) => {
     const r = responses[0];
     const hourly = r.hourly();
     const daily = r.daily();
+
+   // console.log(r)
 
     const toArr = (start, end, step) => {
       const a = [];
@@ -179,7 +182,7 @@ app.get('/api/weather', async (req, res) => {
     }));
 
     const current = hourlyData[0];
-
+ console.log(current)
     res.json({
       current: {
         temperature: `${current.temperature}°C`,
@@ -442,7 +445,7 @@ app.post('/api/dashboard', async (req, res) => {
     try {
       console.log('Fetching weather for dashboard...');
       const wRes = await fetchWeatherApi('https://api.open-meteo.com/v1/forecast', {
-        latitude: 22.7196, longitude: 75.8577,
+        latitude: 22.635622499999997, longitude: 75.88755025,
         hourly: ['temperature_2m', 'relative_humidity_2m'],
         daily: ['temperature_2m_max', 'weathercode'],
         forecast_days: 1, timezone: 'Asia/Kolkata',
@@ -490,19 +493,21 @@ app.post('/api/dashboard', async (req, res) => {
 //  SCHEMES  (Static Gov Data)
 // ══════════════════════════════════════════════════════════════════════════════
 
-app.get('/api/schemes', (req, res) => {
-  res.json([
-    { id: 1, name: 'PM-KISAN', category: 'Financial Support', benefits: '₹6,000/year in 3 installments directly to bank.', eligibility: 'Small/marginal farmers up to 2 hectares.', applyLink: 'https://pmkisan.gov.in/' },
-    { id: 2, name: 'PMFBY (Crop Insurance)', category: 'Insurance', benefits: 'Financial support for crop loss due to natural calamities.', eligibility: 'All farmers growing notified crops.', applyLink: 'https://pmfby.gov.in/' },
-    { id: 3, name: 'Kisan Credit Card', category: 'Credit & Loans', benefits: 'Short-term credit at 4% interest for crops and allied activities.', eligibility: 'Individual farmers, tenant farmers, SHGs.', applyLink: 'https://www.nabard.org/' },
-    { id: 4, name: 'Soil Health Card Scheme', category: 'AgriTech', benefits: 'Free soil testing with nutrient and fertilizer recommendations.', eligibility: 'All farmers in India.', applyLink: 'https://soilhealth.dac.gov.in/' },
-    { id: 5, name: 'PM Krishi Sinchayee Yojana', category: 'Irrigation', benefits: 'Subsidy on drip/sprinkler irrigation. "Per Drop More Crop".', eligibility: 'All farmers with irrigation needs.', applyLink: 'https://pmksy.gov.in/' },
-    { id: 6, name: 'e-NAM (National Agri Market)', category: 'Market', benefits: 'Online trading platform for better price discovery at mandis.', eligibility: 'Farmers registered with APMCs.', applyLink: 'https://enam.gov.in/' },
-  ]);
+app.post('/api/schemes', async(req, res) => {
+  const govscheme= await Scheme.find({})
+  console.log(govscheme.data)
+  res.json(govscheme);
 });
 
 // ─── Health check ──────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
+
+app.post('/profile',async(req,res)=>{
+  const email=req.body.email
+  const user=await User.findOne({email:email})
+  console.log(user)
+  res.json({user})
+})
 
 // ─── Start ─────────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {

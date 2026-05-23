@@ -167,10 +167,10 @@ export const Pesticide = () => {
                 </div>
 
                 <div className="bg-destructive/10 rounded-2xl p-5 border border-destructive/20 flex space-x-3 items-start shadow-sm">
-                  <AlertTriangle className="text-destructive w-5 h-5 shrink-0 mt-0.5" />
+                  <AlertTriangle className="text-destructive text-white w-5 h-5 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-destructive text-sm mb-1">{t.safetyInst || "Safety Instructions"}</h4>
-                    <p className="text-sm text-destructive/90 leading-relaxed font-medium">{result.safety}</p>
+                    <h4 className="font-bold text-white text-destructive text-sm mb-1">{t.safetyInst || "Safety Instructions"}</h4>
+                    <p className="text-sm text-white text-destructive/90 leading-relaxed font-medium">{result.safety}</p>
                   </div>
                 </div>
               </div>

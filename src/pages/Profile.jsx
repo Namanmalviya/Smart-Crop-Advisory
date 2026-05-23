@@ -1,17 +1,30 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { User, MapPin, Grid, Layers, Edit } from 'lucide-react';
 import { toast } from 'sonner';
+import axios from 'axios'
 
 export const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
-  const [profile, setProfile] = useState({
+  const email=localStorage.getItem('email')
+  console.log(email)
+   const [profile, setProfile] = useState({
     name: 'Raj Patil',
     location: 'Pune, Maharashtra',
     farmSize: '5 Acres',
     soilType: 'Black Cotton Soil',
     phone: '+91 9876543210'
   });
+  useEffect(()=>{
+    const res=axios.post('http://localhost:5001/profile',{
+      email:email
+    })
+    .then((r)=>{
+      setProfile(r.data.user)
+    })
+ },[email])
+ 
+ console.log(profile)
 
   const handleChange = (e) => setProfile({ ...profile, [e.target.name]: e.target.value });
 
@@ -70,7 +83,7 @@ export const Profile = () => {
             icon={<Grid size={18} />} 
             label="Farm Size" 
             name="farmSize" 
-            value={profile.farmSize} 
+            value={profile.landArea} 
             isEditing={isEditing} 
             onChange={handleChange} 
           />

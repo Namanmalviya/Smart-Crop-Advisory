@@ -31,7 +31,7 @@ export const Weather = () => {
       <div className="mb-2">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Weather Advisory</h1>
         <p className="text-gray-500 dark:text-gray-400 mt-1">
-          Real-time local conditions powered by Open-Meteo API.
+          {/* Real-time local conditions powered by Open-Meteo API. */}
           {error && <span className="text-amber-500 ml-2 text-xs">(Offline fallback)</span>}
         </p>
       </div>

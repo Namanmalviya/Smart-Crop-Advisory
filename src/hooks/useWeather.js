@@ -1,34 +1,55 @@
 import { useState, useEffect } from 'react';
 import { getWeather } from '../services/api';
 
-export const useWeather = (lat = 22.7196, lon = 75.8577) => {
+export const useWeather = () => {
   const [data, setData] = useState(null);
+  const [location, setLocation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Get current location
   useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (err) => {
+        setError(err.message);
+        setLoading(false);
+      }
+    );
+  }, []);
+
+  // Fetch weather when location is available
+  useEffect(() => {
+    if (!location) return;
+
     const fetchWeather = async () => {
       try {
-        const responseData = await getWeather(lat, lon);
-        setData(responseData);
-        setError(null);
+        console.log(
+          "Fetching weather for:",
+          location.lat,
+          location.lng
+        );
+
+        const response = await getWeather(
+          location.lat,
+          location.lng
+        );
+
+        setData(response);
       } catch (err) {
-        console.warn('Weather API error, using mock data', err);
-        setData({
-          current: { temperature: '28°C', humidity: '65%', rainfall: '20% chance', windSpeed: '14 km/h', condition: 'Partly Cloudy' },
-          daily: Array.from({ length: 7 }, (_, i) => ({
-            date: new Date(Date.now() + i * 86400000).toLocaleDateString('en-IN'),
-            maxTemp: 32 - i, minTemp: 22 - i, rainChance: 20 + i * 5, condition: 'Partly Cloudy',
-          })),
-          hourly: [],
-        });
-        setError('Using offline data');
+        setError(err.message);
       } finally {
         setLoading(false);
       }
     };
+
     fetchWeather();
-  }, [lat, lon]);
+  }, [location]);
 
   return { data, loading, error };
 };
